@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <p>Hi {{ requestor }},</p>
+  <p>Your access request for <strong>{{ resource_name }}</strong> was rejected by {{ approver }}.</p>
+<p>Reason: {{ rejection_reason or "Not specified" }}</p>
+  <p>You can reply to this email for more details.</p>
+</body>
+</html>
+
