@@ -1,7 +1,7 @@
 """Email service module."""
 
-from .service import EmailService, EmailTemplateName
+from .service import EmailContext, EmailService, EmailTemplateName
 
-__all__ = ["EmailService", "EmailTemplateName"]
+__all__ = ["EmailService", "EmailTemplateName", "EmailContext"]
 
 

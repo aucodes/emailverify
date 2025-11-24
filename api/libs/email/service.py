@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict, dataclass, field
 from enum import Enum
-from typing import Any, Dict, Iterable, Mapping, Optional
+from typing import Any, Dict, Iterable, Mapping, Optional, Union
 
 from azure.communication.email import EmailClient
 from jinja2 import Environment, PackageLoader, select_autoescape
@@ -87,7 +88,7 @@ class EmailService:
         *,
         recipients: Optional[Iterable[str]],
         template: EmailTemplateName,
-        context: Mapping[str, Any],
+        context: Union["EmailContext", Mapping[str, Any]],
     ) -> Dict[str, Any]:
         """
         Render a template and send it using ACS.
@@ -95,10 +96,11 @@ class EmailService:
         Returns Azure poller result metadata (includes message id/state).
         """
 
+        normalized_context = _normalize_context(context)
         message = self._build_message(
             recipients=recipients,
             template=template,
-            context=context,
+            context=normalized_context,
         )
         poller = self._client.begin_send(message)
         result = poller.result()
@@ -106,6 +108,39 @@ class EmailService:
             "message_id": getattr(result, "id", None) or result.get("message_id"),
             "status": getattr(result, "status", None) or result.get("status"),
         }
+
+
+@dataclass(frozen=True)
+class EmailContext:
+    """Typed structure callers can use instead of raw dicts."""
+
+    requestor: str
+    resource_name: str
+    approver: str = "system"
+    environment: str = "v1"
+    rejection_reason: Optional[str] = None
+    granted_by: Optional[str] = None
+    extra: Dict[str, Any] = field(default_factory=dict)
+
+    def to_payload(self) -> Dict[str, Any]:
+        data = asdict(self)
+        extra = data.pop("extra", {})
+        payload = {k: v for k, v in data.items() if v is not None}
+        payload.update(extra)
+        return payload
+
+
+ContextInput = Union[EmailContext, Mapping[str, Any]]
+
+
+def _normalize_context(context: ContextInput) -> Dict[str, Any]:
+    """Convert dataclass or mapping inputs into a finalized dict."""
+
+    if isinstance(context, EmailContext):
+        base = context.to_payload()
+    else:
+        base = dict(context)
+    return _ensure_context(base)
 
 
 def _ensure_context(context: Mapping[str, Any]) -> Dict[str, Any]:

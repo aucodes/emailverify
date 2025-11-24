@@ -2,8 +2,8 @@
 
 from fastapi import APIRouter, Depends
 
-from ..dependencies import get_email_service
-from ..libs.email import EmailService, EmailTemplateName
+from api.dependencies import get_email_service
+from api.libs.email import EmailContext, EmailService, EmailTemplateName
 
 router = APIRouter(prefix="/health", tags=["health"])
 
@@ -20,12 +20,12 @@ def email_health_check(
     result = email_service.send_templated_email(
         recipients=None,
         template=EmailTemplateName.ACCESS_REQUESTED,
-        context={
-            "requestor": "health-check",
-            "resource_name": "email-pipeline",
-            "approver": "system",
-            "environment": "v1",
-        },
+        context=EmailContext(
+            requestor="health-check",
+            resource_name="email-pipeline",
+            approver="system",
+            environment="v1",
+        ),
     )
     return {"status": "ok", "email": result}
 
