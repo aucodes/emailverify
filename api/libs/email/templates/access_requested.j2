@@ -1,9 +1,130 @@
 <!DOCTYPE html>
-<html>
-<body>
-  <p>Hello {{ approver }},</p>
-  <p><strong>{{ requestor }}</strong> requested access to <strong>{{ resource_name }}</strong> in environment {{ environment }}.</p>
-  <p>Please review and respond at your earliest convenience.</p>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Request Notification</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f4f4f4;">
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f4f4f4;">
+        <tr>
+            <td align="center" style="padding: 40px 20px;">
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <!-- Header with Logo -->
+                    <tr>
+                        <td style="padding: 30px 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px 8px 0 0; text-align: center;">
+                            {% if logo_url %}
+                            <img src="{{ logo_url }}" alt="Company Logo" style="max-width: 200px; height: auto; margin-bottom: 10px;">
+                            {% endif %}
+                            <h1 style="margin: 0; color: #ffffff; font-size: 24px; font-weight: 600;">Access Request Notification</h1>
+                        </td>
+                    </tr>
+                    
+                    <!-- Main Content -->
+                    <tr>
+                        <td style="padding: 40px;">
+                            <p style="margin: 0 0 20px 0; color: #333333; font-size: 16px; line-height: 1.6;">
+                                Hello <strong>{{ approver }}</strong>,
+                            </p>
+                            
+                            <p style="margin: 0 0 30px 0; color: #333333; font-size: 16px; line-height: 1.6;">
+                                <strong>{{ requestor }}</strong> has requested access to <strong>{{ resource_name }}</strong> in environment <strong>{{ environment }}</strong>.
+                            </p>
+                            
+                            <!-- Details Box -->
+                            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f8f9fa; border-radius: 6px; margin: 30px 0; border-left: 4px solid #667eea;">
+                                <tr>
+                                    <td style="padding: 25px;">
+                                        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                                            {% if request_id %}
+                                            <tr>
+                                                <td style="padding: 8px 0; color: #666666; font-size: 14px; width: 150px;"><strong>Request ID:</strong></td>
+                                                <td style="padding: 8px 0; color: #333333; font-size: 14px;">{{ request_id }}</td>
+                                            </tr>
+                                            {% endif %}
+                                            
+                                            {% if email %}
+                                            <tr>
+                                                <td style="padding: 8px 0; color: #666666; font-size: 14px;"><strong>Email:</strong></td>
+                                                <td style="padding: 8px 0; color: #333333; font-size: 14px;"><a href="mailto:{{ email }}" style="color: #667eea; text-decoration: none;">{{ email }}</a></td>
+                                            </tr>
+                                            {% endif %}
+                                            
+                                            {% if team %}
+                                            <tr>
+                                                <td style="padding: 8px 0; color: #666666; font-size: 14px;"><strong>Team:</strong></td>
+                                                <td style="padding: 8px 0; color: #333333; font-size: 14px;">{{ team }}</td>
+                                            </tr>
+                                            {% endif %}
+                                            
+                                            {% if volume %}
+                                            <tr>
+                                                <td style="padding: 8px 0; color: #666666; font-size: 14px;"><strong>Volume:</strong></td>
+                                                <td style="padding: 8px 0; color: #333333; font-size: 14px;">{{ volume }}</td>
+                                            </tr>
+                                            {% endif %}
+                                            
+                                            <tr>
+                                                <td style="padding: 8px 0; color: #666666; font-size: 14px;"><strong>Requestor:</strong></td>
+                                                <td style="padding: 8px 0; color: #333333; font-size: 14px;">{{ requestor }}</td>
+                                            </tr>
+                                            
+                                            <tr>
+                                                <td style="padding: 8px 0; color: #666666; font-size: 14px;"><strong>Resource:</strong></td>
+                                                <td style="padding: 8px 0; color: #333333; font-size: 14px;">{{ resource_name }}</td>
+                                            </tr>
+                                            
+                                            <tr>
+                                                <td style="padding: 8px 0; color: #666666; font-size: 14px;"><strong>Environment:</strong></td>
+                                                <td style="padding: 8px 0; color: #333333; font-size: 14px;">{{ environment }}</td>
+                                            </tr>
+                                            
+                                            {% if timestamp %}
+                                            <tr>
+                                                <td style="padding: 8px 0; color: #666666; font-size: 14px;"><strong>Timestamp:</strong></td>
+                                                <td style="padding: 8px 0; color: #333333; font-size: 14px;">{{ timestamp }}</td>
+                                            </tr>
+                                            {% endif %}
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                            
+                            {% if additional_comment %}
+                            <div style="background-color: #fff9e6; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 20px 0; border-radius: 4px;">
+                                <p style="margin: 0 0 8px 0; color: #856404; font-size: 14px; font-weight: 600;">Additional Comment:</p>
+                                <p style="margin: 0; color: #856404; font-size: 14px; line-height: 1.5;">{{ additional_comment }}</p>
+                            </div>
+                            {% endif %}
+                            
+                            <p style="margin: 30px 0 0 0; color: #333333; font-size: 16px; line-height: 1.6;">
+                                Please review this request and respond at your earliest convenience.
+                            </p>
+                            
+                            {% if tracking_url %}
+                            <div style="text-align: center; margin: 40px 0 30px 0;">
+                                <a href="{{ tracking_url }}" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 16px; font-weight: 600; box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);">
+                                    Track Your Requests
+                                </a>
+                            </div>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 30px 40px; background-color: #f8f9fa; border-radius: 0 0 8px 8px; text-align: center; border-top: 1px solid #e9ecef;">
+                            <p style="margin: 0; color: #666666; font-size: 14px; line-height: 1.6;">
+                                Thank you for your attention to this matter.
+                            </p>
+                            <p style="margin: 15px 0 0 0; color: #999999; font-size: 12px;">
+                                This is an automated notification. Please do not reply to this email.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
 </body>
 </html>
-
